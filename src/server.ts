@@ -42,7 +42,7 @@ const routes = app
   )
   .post("/message", async (c) => {
     const contentType = c.req.header("Content-Type") ?? "";
-    const body = contentType.includes("application/json") ? await c.req.json() : await c.req.parseBody();
+    const body = contentType.includes("application/json") ? await c.req.json<{ message?: unknown }>() : await c.req.parseBody();
     const nextMessage = body.message;
 
     if (typeof nextMessage === "string" && nextMessage.trim()) {
